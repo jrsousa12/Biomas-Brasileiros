@@ -81,7 +81,8 @@ const FILES = [
   "./css/estudar.css",
   "./css/acesso.css",
   "./css/leitor.css",
-  "./css/turma.css"
+  "./css/turma.css",
+  "./css/telas-grandes.css"
 ];
 
 self.addEventListener("install", (e) => {

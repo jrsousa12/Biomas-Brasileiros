@@ -1,4 +1,4 @@
-/* Teste de visual do app inteiro: abre cada tela em modo claro e escuro, em 3 larguras de celular,
+/* Teste de visual do app inteiro: abre cada tela em modo claro e escuro, em 3 larguras de celular, celular deitado, tablet e PC,
    e procura as falhas de tests/visual.js (contraste, texto cortado, rolagem lateral, botão pequeno).
    Uso: node tests/visual-app.js [pasta-para-prints]   (prints só na largura 390) */
 const { chromium } = require("playwright");
@@ -27,8 +27,10 @@ const TELAS = [
 (async () => {
   const nav = await chromium.launch();
   let total = 0;
-  for (const tema of ["light", "dark"]) for (const w of LARGURAS) {
-    const pg = await nav.newPage({ viewport: { width: w, height: 800 } });
+  // larguras de celular em pé + celular deitado, tablet deitado e PC (largura x altura)
+  const TAMANHOS = LARGURAS.map(w => [w, 800]).concat([[844, 390], [1180, 820], [1440, 900]]);
+  for (const tema of ["light", "dark"]) for (const [w, h] of TAMANHOS) {
+    const pg = await nav.newPage({ viewport: { width: w, height: h } });
     const erros = [];
     pg.on("pageerror", e => erros.push(e.message));
     await pg.addInitScript(t => { try { localStorage.setItem("biomas7_modo", t); } catch (e) {} }, tema);

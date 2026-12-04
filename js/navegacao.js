@@ -12,6 +12,7 @@ function headerHTML(title,sub){
  return '<header class="top">'+ferramentasHTML()+'<h1>'+title+'</h1><div class="sub">'+(sub||"")+'</div><div class="xpbar"><i style="width:'+pc+'%"></i></div><div class="xpline"><span>Nível '+(l+1)+': '+LNAMES[l]+'</span><span>'+S.xp+' XP</span></div></header>';
 }
 function render(){
+ document.body.dataset.tela=view; // usado em css/telas-grandes.css
  setTheme("#1b8a4b","#0d5c33");
  var h="";
  if(view==="name")h=vName();

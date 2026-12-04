@@ -1,0 +1,48 @@
+/* Celular deitado, tablet e computador. Carregado por último (a ordem importa).
+   body[data-tela] vem de render() em js/navegacao.js. */
+
+/* Celular deitado: pouca altura → menu em coluna à esquerda, cabeçalho baixo */
+@media (orientation:landscape) and (max-height:540px){
+ body{padding-left:calc(84px + env(safe-area-inset-left))}
+ body:is([data-tela="name"],[data-tela="quiz"],[data-tela="lesson"]){padding-left:0}
+ #app{max-width:900px;padding-bottom:20px}
+ nav.tabs{top:0;right:auto;width:calc(84px + env(safe-area-inset-left));border-top:0;border-right:3px solid var(--line);
+  flex-direction:column;justify-content:center;padding:6px 4px 6px calc(4px + env(safe-area-inset-left))}
+ nav.tabs div{flex-direction:column;max-width:none;gap:2px}
+ nav.tabs button{flex:0 0 auto;padding:5px 2px;font-size:11px}
+ nav.tabs button span{font-size:20px}
+ header.top{padding:10px 16px 26px}
+ header.top h1{font-size:20px}
+ .modo{top:8px}
+ .tiles{grid-template-columns:repeat(3,1fr)}
+ .atalhos{grid-template-columns:repeat(3,1fr)}
+ body[data-tela="home"] main{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+ body[data-tela="home"] main>*{grid-column:1/-1}
+ body[data-tela="home"] main>.card{grid-column:auto}
+}
+
+/* Tablet em pé e maiores: coluna mais larga */
+@media (min-width:760px){
+ #app{max-width:720px}
+ nav.tabs div{max-width:720px}
+ .tiles{grid-template-columns:repeat(3,1fr)}
+ .atalhos{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Tablet deitado, notebook e PC */
+@media (min-width:1000px){
+ body{font-size:18px}
+ #app{max-width:1040px}
+ nav.tabs div{max-width:720px}
+ nav.tabs button{font-size:14px;padding:10px 2px}
+ nav.tabs button span{font-size:26px}
+ header.top{padding:22px 28px 38px}
+ header.top h1{font-size:28px}
+ main{padding:8px 28px 0}
+ .atalhos{grid-template-columns:repeat(5,1fr)}
+ body[data-tela="home"] main{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+ body[data-tela="home"] main>*{grid-column:1/-1}
+ body[data-tela="home"] main>.card{grid-column:auto}
+ /* telas de leitura e quiz: linha de texto confortável, centralizada */
+ body:is([data-tela="lesson"],[data-tela="quiz"],[data-tela="final"],[data-tela="estudar"],[data-tela="name"]) main{max-width:800px;margin:0 auto}
+}
